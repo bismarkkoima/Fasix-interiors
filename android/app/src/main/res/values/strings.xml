@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fasix Interiors</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="settings">App settings</string>
+    <string name="setup_title">Connect to your website</string>
+    <string name="setup_text">Enter the address of the Fasix Interiors website.</string>
+    <string name="address">Website address</string>
+    <string name="address_hint">https://</string>
+    <string name="address_bad">Enter a full address, such as https://example.com</string>
+    <string name="start_dashboard">Open the dashboard when the app starts</string>
+    <string name="open">Open</string>
+    <string name="offline_title">The website can\'t be reached</string>
+    <string name="offline_text">Check your internet connection, then try again.</string>
+    <string name="retry">Try again</string>
+    <string name="no_app">No app on this phone can open that link</string>
+    <string name="downloading">Downloading %1$s</string>
+</resources>

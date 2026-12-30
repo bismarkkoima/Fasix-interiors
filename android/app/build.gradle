@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+def keyFile = rootProject.file('keystore.properties')
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'com.fasix.interiors'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.fasix.interiors'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'SITE_URL', "\"${project.findProperty('siteUrl') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        store {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keys['storeFile'])
+                storePassword keys['storePassword']
+                keyAlias keys['keyAlias']
+                keyPassword keys['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        // Without keystore.properties the release is signed with this machine's debug key: for testing only.
+        release { signingConfig keyFile.exists() ? signingConfigs.store : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true } }
+    lint { abortOnError true }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+
+// Puts the finished app where people look for it: android/apk/fasix-interiors.apk
+tasks.register('apk', Copy) {
+    dependsOn 'assembleRelease'
+    from layout.buildDirectory.file('outputs/apk/release/app-release.apk')
+    into rootProject.file('apk')
+    rename { 'fasix-interiors.apk' }
+}

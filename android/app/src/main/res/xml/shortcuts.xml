@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="dashboard" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/dashboard">
+        <intent android:action="com.fasix.interiors.DASHBOARD" android:targetPackage="com.fasix.interiors" android:targetClass="com.fasix.interiors.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="settings" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/settings">
+        <intent android:action="com.fasix.interiors.SETTINGS" android:targetPackage="com.fasix.interiors" android:targetClass="com.fasix.interiors.MainActivity" />
+    </shortcut>
+</shortcuts>

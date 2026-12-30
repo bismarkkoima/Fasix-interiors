@@ -9,6 +9,8 @@ npm start                          # http://localhost:3000, dashboard at /admin
 npm test
 ```
 
+The Android app is in [`android`](android/README.md).
+
 ## Settings (environment variables)
 
 | Name | Use |
